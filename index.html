@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NARS ENGLISH</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --blue:#2563eb;
+ --dark:#172554;
+ --light:#eff6ff;
+ --green:#16a34a;
+ --red:#dc2626;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
+ font-size:19px;
+ line-height:1.6;
+}
+
+header{
+ background:white;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ box-shadow:0 2px 10px #00000010;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:900;
+ color:var(--blue);
+}
+
+nav{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 20px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{filter:brightness(.94)}
+
+.navbtn{
+ background:#eff6ff;
+ color:#1d4ed8;
+}
+
+.navbtn.active{
+ background:var(--blue);
+ color:white;
+}
+
+.primary{background:var(--blue);color:white}
+.success{background:var(--green);color:white}
+.secondary{background:#e2e8f0;color:#1e293b}
+.danger{background:var(--red);color:white}
+
+main{
+ max-width:1050px;
+ margin:30px auto;
+ padding:0 18px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.hero{
+ background:linear-gradient(135deg,#1d4ed8,#60a5fa);
+ color:white;
+ padding:35px;
+ border-radius:22px;
+ margin-bottom:25px;
+}
+
+.hero h1{
+ font-size:34px;
+ margin-bottom:10px;
+}
+
+.hero p{font-size:20px}
+
+.card{
+ background:white;
+ border-radius:18px;
+ padding:25px;
+ margin-bottom:20px;
+ box-shadow:0 3px 14px #00000008;
+}
+
+h2{
+ font-size:27px;
+ margin-bottom:15px;
+ color:#172554;
+}
+
+h3{
+ font-size:23px;
+ margin-bottom:10px;
+}
+
+.muted{color:#64748b}
+
+.progress-wrap{
+ background:#e2e8f0;
+ height:15px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+.progress-bar{
+ height:100%;
+ background:#22c55e;
+ width:0%;
+ transition:.3s;
+}
+
+.word-card{
+ border:2px solid #dbeafe;
+ border-radius:16px;
+ padding:20px;
+ margin:15px 0;
+ background:#f8fbff;
+}
+
+.word-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.english{
+ font-size:29px;
+ font-weight:900;
+ color:#1d4ed8;
+}
+
+.translation{
+ font-size:23px;
+ font-weight:bold;
+ margin:5px 0;
+}
+
+.example{
+ color:#475569;
+ font-size:18px;
+ margin-top:7px;
+}
+
+.word-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+
+.small-btn{
+ padding:9px 14px;
+ font-size:16px;
+}
+
+.lesson-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+}
+
+.lesson-item{
+ padding:17px;
+ border:2px solid #dbeafe;
+ border-radius:14px;
+ background:white;
+ text-align:left;
+}
+
+.lesson-item.locked{
+ opacity:.5;
+ cursor:not-allowed;
+ background:#f1f5f9;
+}
+
+.lesson-item.current{
+ border:3px solid var(--blue);
+ background:#eff6ff;
+}
+
+.lesson-item.done{
+ border-color:#86efac;
+ background:#f0fdf4;
+}
+
+.lesson-item strong{
+ display:block;
+ font-size:19px;
+}
+
+.lesson-item span{
+ font-size:15px;
+ color:#64748b;
+}
+
+.question{
+ background:#f8fafc;
+ border:2px solid #dbeafe;
+ border-radius:16px;
+ padding:22px;
+ margin:18px 0;
+}
+
+.question h3{
+ font-size:24px;
+ margin-bottom:15px;
+}
+
+.answer{
+ display:block;
+ width:100%;
+ text-align:left;
+ background:white;
+ border:2px solid #cbd5e1;
+ margin:9px 0;
+ padding:15px;
+ font-size:19px;
+}
+
+.answer.selected{
+ border-color:var(--blue);
+ background:#eff6ff;
+}
+
+.answer.correct{
+ border-color:var(--green);
+ background:#dcfce7;
+}
+
+.answer.wrong{
+ border-color:var(--red);
+ background:#fee2e2;
+}
+
+#feedback{
+ font-size:21px;
+ font-weight:bold;
+ margin:15px 0;
+}
+
+.notice{
+ background:#eff6ff;
+ padding:15px;
+ border-radius:12px;
+ margin:15px 0;
+ color:#1e40af;
+}
+
+.hidden{display:none!important}
+
+footer{
+ text-align:center;
+ color:#64748b;
+ padding:30px;
+ font-size:16px;
+}
+
+@media(max-width:600px){
+ header{padding:15px}
+ .hero{padding:24px}
+ .hero h1{font-size:28px}
+ .card{padding:18px}
+ .english{font-size:25px}
+ nav{width:100%}
+ nav button{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">📘 NARS ENGLISH</div>
+
+ <nav>
+  <button class="navbtn active" data-page="home">Нүүр</button>
+  <button class="navbtn" data-page="learn">Хичээл</button>
+  <button class="navbtn" data-page="lessons">Хичээлүүд</button>
+  <button class="navbtn" data-page="grammar">Дүрэм</button>
+ </nav>
+</header>
+
+<main>
+
+<!-- НҮҮР ХУУДАС -->
+
+<section id="home" class="page active">
+
+ <div class="hero">
+  <h1>Англи хэлийг хамтдаа сурцгаая! 👋</h1>
+  <p>Өдөр бүр бага багаар сураад англи хэлээ сайжруулаарай.</p>
+ </div>
+
+ <div class="card">
+  <h2>Тавтай морил!</h2>
+
+  <p>Энд та англи хэлийг анхан шатнаас нь эхлэн сурах боломжтой.</p>
+
+  <br>
+
+  <p>📖 Нэг хичээлд 7 шинэ үг сурна.</p>
+  <p>📝 Дараа нь 5 асуулттай шалгалт өгнө.</p>
+  <p>🎯 5-аас 4 зөв хариулбал дараагийн хичээл нээгдэнэ.</p>
+  <p>🔊 Үг бүрийн дуудлагыг сонсож болно.</p>
+
+  <br>
+
+  <button class="primary" onclick="showPage('learn')">
+   Хичээлээ эхлэх →
+  </button>
+ </div>
+
+ <div class="card">
+  <h2>Миний суралцах явц</h2>
+
+  <p id="homeProgressText">0 хичээл дууссан</p>
+
+  <div class="progress-wrap">
+   <div id="homeProgressBar" class="progress-bar"></div>
+  </div>
+
+  <p class="muted" id="homeWordCount">0 үг сурсан</p>
+ </div>
+
+ <div class="card">
+  <h2>🌞 Маргааш дахин сураарай!</h2>
+  <p>Өдөр бүр багахан хугацаа гаргахад л болно. Та чадна!</p>
+  <p class="muted" id="reminderText"></p>
+ </div>
+
+</section>
+
+
+<!-- ҮГ СУРАХ -->
+
+<section id="learn" class="page">
+
+ <div class="card">
+
+  <h2 id="lessonTitle">1-р хичээл</h2>
+
+  <p id="lessonDescription">Өнөөдрийн 7 шинэ үг</p>
+
+  <div class="progress-wrap">
+   <div id="wordProgress" class="progress-bar"></div>
+  </div>
+
+  <p id="wordProgressText" class="muted">0 / 7 үг үзсэн</p>
+
+ </div>
+
+ <div id="wordList"></div>
+
+ <div class="card">
+  <h3>Бэлэн болсон уу?</h3>
+
+  <p>Эдгээр 7 үгээ давтаад шалгалтаа өгөөрэй.</p>
+
+  <br>
+
+  <button class="primary" id="startQuizButton" onclick="startQuiz()">
+   Ойлгосон уу? Тест өгөх →
+  </button>
+ </div>
+
+</section>
+
+
+<!-- ХИЧЭЭЛҮҮД -->
+
+<section id="lessons" class="page">
+
+ <div class="card">
+  <h2>📚 Миний хичээлүүд</h2>
+
+  <p>
+   Хичээлүүдийг дарааллаар нь үзээрэй.
+   Дараагийн хичээл өмнөхөө амжилттай дуусгасны дараа нээгдэнэ.
+  </p>
+ </div>
+
+ <div class="card">
+  <div class="lesson-grid" id="lessonGrid"></div>
+ </div>
+
+</section>
+
+
+<!-- ТЕСТ -->
+
+<section id="quiz" class="page">
+
+ <div class="card">
+  <h2>📝 Ойлгосон уу?</h2>
+
+  <p>
+   5 асуултад хариулаарай.
+   Дараагийн хичээлд орохын тулд 4 зөв хариулт хэрэгтэй.
+  </p>
+
+  <div class="progress-wrap">
+   <div id="quizProgress" class="progress-bar"></div>
+  </div>
+
+  <p id="quizCounter" class="muted">Асуулт 1 / 5</p>
+ </div>
+
+ <div class="card" id="questionArea"></div>
+
+ <div class="card hidden" id="quizResult">
+  <h2 id="resultTitle"></h2>
+
+  <p id="resultMessage"></p>
+
+  <br>
+
+  <button id="resultButton" class="primary" onclick="handleQuizResult()">
+   Үргэлжлүүлэх
+  </button>
+ </div>
+
+</section>
+
+
+<!-- ДҮРЭМ -->
+
+<section id="grammar" class="page">
+
+ <div class="hero">
+  <h1>📖 Англи хэлний дүрэм</h1>
+  <p>Энгийн тайлбар, амьдралд хэрэглэгдэх жишээнүүд.</p>
+ </div>
+
+ <div class="card">
+  <h2>1. I am / You are</h2>
+
+  <p>Эдгээр нь монголоор “Би ... байна”, “Чи ... байна” гэсэн утгатай.</p>
+
+  <br>
+
+  <p><b>I am</b> = Би ... байна</p>
+  <p><b>You are</b> = Чи ... байна</p>
+  <p><b>He is</b> = Тэр ... байна (эрэгтэй)</p>
+  <p><b>She is</b> = Тэр ... байна (эмэгтэй)</p>
+
+  <br>
+
+  <p>Жишээ:</p>
+  <p>I am happy. — Би баяртай байна.</p>
+  <p>You are kind. — Чи сайхан сэтгэлтэй.</p>
+  <p>She is a teacher. — Тэр багш.</p>
+ </div>
+
+ <div class="card">
+  <h2>2. A / An</h2>
+
+  <p>Нэг ширхэг зүйлийг хэлэхэд хэрэглэнэ.</p>
+
+  <p><b>A</b> — гийгүүлэгч авиагаар эхэлсэн үгийн өмнө.</p>
+  <p><b>An</b> — эгшиг авиагаар эхэлсэн үгийн өмнө.</p>
+
+  <br>
+
+  <p>a book — нэг ном</p>
+  <p>a car — нэг машин</p>
+  <p>an apple — нэг алим</p>
+  <p>an egg — нэг өндөг</p>
+ </div>
+
+ <div class="card">
+  <h2>3. Present Simple</h2>
+
+  <p>Өдөр бүр хийдэг зүйл, зуршлаа хэлэхэд хэрэглэнэ.</p>
+
+  <br>
+
+  <p>I work. — Би ажилладаг.</p>
+  <p>I study English. — Би англи хэл сурдаг.</p>
+  <p>You speak English. — Чи англиар ярьдаг.</p>
+
+  <br>
+
+  <p><b>He / She</b> гэдэг үгийн дараа үйл үгэнд ихэвчлэн -s нэмнэ.</p>
+
+  <p>He works. — Тэр ажилладаг.</p>
+  <p>She reads. — Тэр уншдаг.</p>
+ </div>
+
+ <div class="card">
+  <h2>4. Өгүүлбэрийн дараалал</h2>
+
+  <p>Англи өгүүлбэр ихэвчлэн дараах дараалалтай:</p>
+
+  <br>
+
+  <p><b>Хэн + Үйлдэл + Юуг</b></p>
+
+  <p>I eat an apple.</p>
+  <p>Би алим иддэг.</p>
+
+  <br>
+
+  <p>She reads a book.</p>
+  <p>Тэр ном уншдаг.</p>
+ </div>
+
+ <div class="card">
+  <h2>5. Өдөр тутмын асуултууд</h2>
+
+  <p>How are you? — Та сайн уу?</p>
+  <p>What is your name? — Таны нэр хэн бэ?</p>
+  <p>Where are you from? — Та хаанаас ирсэн бэ?</p>
+  <p>How old are you? — Та хэдэн настай вэ?</p>
+  <p>Thank you. — Баярлалаа.</p>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ NARS ENGLISH © 2026 · Англи хэлийг хамтдаа сурцгаая!
+</footer>
+
+
+<script>
+
+// =====================================
+// 1. ҮГИЙН САН
+// =====================================
+
+const words = [
+
+["hello","сайн байна уу","Hello, my friend.","Сайн байна уу, найз минь."],
+["goodbye","баяртай","Goodbye, see you.","Баяртай, уулзъя."],
+["please","гуйя","Please help me.","Надад туслаач."],
+["thank you","баярлалаа","Thank you very much.","Маш их баярлалаа."],
+["yes","тийм","Yes, I understand.","Тийм ээ, би ойлгож байна."],
+["no","үгүй","No, thank you.","Үгүй, баярлалаа."],
+["sorry","уучлаарай","I am sorry.","Би уучлаарай."],
+
+["water","ус","I drink water.","Би ус уудаг."],
+["food","хоол","The food is good.","Хоол амттай байна."],
+["bread","талх","I eat bread.","Би талх иддэг."],
+["milk","сүү","I drink milk.","Би сүү уудаг."],
+["apple","алим","This is an apple.","Энэ бол алим."],
+["rice","будаа","I like rice.","Би будаанд дуртай."],
+["tea","цай","I drink tea.","Би цай уудаг."],
+
+["house","байшин","This is my house.","Энэ бол миний байшин."],
+["room","өрөө","My room is clean.","Миний өрөө цэвэрхэн."],
+["door","хаалга","Open the door.","Хаалгаа нээ."],
+["window","цонх","Close the window.","Цонхоо хаа."],
+["table","ширээ","The book is on the table.","Ном ширээн дээр байна."],
+["chair","сандал","Sit on the chair.","Сандал дээр суу."],
+["bed","ор","My bed is big.","Миний ор том."],
+
+["family","гэр бүл","I love my family.","Би гэр бүлдээ хайртай."],
+["mother","ээж","My mother is kind.","Миний ээж сайхан сэтгэлтэй."],
+["father","аав","My father is strong.","Миний аав хүчтэй."],
+["brother","ах / эрэгтэй дүү","My brother is young.","Миний дүү залуу."],
+["sister","эгч / эмэгтэй дүү","My sister is happy.","Миний эгч баяртай байна."],
+["child","хүүхэд","The child is playing.","Хүүхэд тоглож байна."],
+["friend","найз","He is my friend.","Тэр миний найз."],
+
+["book","ном","I read a book.","Би ном уншдаг."],
+["pen","үзэг","This is my pen.","Энэ миний үзэг."],
+["school","сургууль","I go to school.","Би сургууль руу явдаг."],
+["teacher","багш","My teacher is nice.","Миний багш сайхан хүн."],
+["student","сурагч","I am a student.","Би сурагч."],
+["learn","сурах","I learn English.","Би англи хэл сурдаг."],
+["write","бичих","Please write your name.","Нэрээ бичнэ үү."],
+
+["work","ажил","I go to work.","Би ажилдаа явдаг."],
+["money","мөнгө","I need money.","Надад мөнгө хэрэгтэй."],
+["shop","дэлгүүр","The shop is open.","Дэлгүүр нээлттэй байна."],
+["buy","худалдаж авах","I buy food.","Би хоол хүнс худалдаж авдаг."],
+["sell","зарах","They sell clothes.","Тэд хувцас зардаг."],
+["price","үнэ","What is the price?","Үнэ нь хэд вэ?"],
+["help","туслах","Can you help me?","Та надад тусалж чадах уу?"],
+
+["go","явах","I go home.","Би гэртээ харьдаг."],
+["come","ирэх","Come here, please.","Наашаа ирнэ үү."],
+["eat","идэх","I eat breakfast.","Би өглөөний цайгаа уудаг."],
+["drink","уух","Drink some water.","Жаахан ус уугаарай."],
+["sleep","унтах","I sleep at night.","Би шөнө унтдаг."],
+["read","унших","I read every day.","Би өдөр бүр уншдаг."],
+["speak","ярих","I speak Mongolian.","Би монголоор ярьдаг."],
+
+["big","том","This house is big.","Энэ байшин том."],
+["small","жижиг","This room is small.","Энэ өрөө жижиг."],
+["good","сайн","You are a good person.","Та сайн хүн."],
+["bad","муу","This is a bad idea.","Энэ муу санаа."],
+["happy","баяртай","I am happy today.","Би өнөөдөр баяртай байна."],
+["sad","гунигтай","She is sad.","Тэр гунигтай байна."],
+["beautiful","үзэсгэлэнтэй","The flower is beautiful.","Цэцэг үзэсгэлэнтэй."],
+
+["today","өнөөдөр","Today is Monday.","Өнөөдөр Даваа гараг."],
+["tomorrow","маргааш","See you tomorrow.","Маргааш уулзъя."],
+["yesterday","өчигдөр","I was busy yesterday.","Би өчигдөр завгүй байсан."],
+["morning","өглөө","Good morning!","Өглөөний мэнд!"],
+["afternoon","үдээс хойш","Good afternoon!","Өдрийн мэнд!"],
+["night","шөнө","Good night!","Сайхан амраарай!"],
+["day","өдөр","Have a nice day.","Өдрийг сайхан өнгөрүүлээрэй."],
+
+["one","нэг","I have one book.","Надад нэг ном байна."],
+["two","хоёр","I have two apples.","Надад хоёр алим байна."],
+["three","гурав","Three people are here.","Энд гурван хүн байна."],
+["four","дөрөв","I see four birds.","Би дөрвөн шувуу харж байна."],
+["five","тав","I have five pens.","Надад таван үзэг байна."],
+["six","зургаа","Six students are here.","Энд зургаан сурагч байна."],
+["seven","долоо","Seven days in a week.","Нэг долоо хоногт долоон өдөр байдаг."]
+
+];
+
+
+// =====================================
+// 2. ХАДГАЛАХ ӨГӨГДӨЛ
+// =====================================
+
+const TOTAL_LESSONS=Math.ceil(words.length/7);
+
+let saved=JSON.parse(localStorage.getItem("narsProgress")||"{}");
+
+let currentLesson=Math.min(
+ Number(saved.currentLesson||0),
+ TOTAL_LESSONS-1
+);
+
+let completed=saved.completed||[];
+let learnedWords=saved.learnedWords||[];
+
+let quizQuestions=[];
+let questionIndex=0;
+let score=0;
+let selectedAnswer=null;
+
+
+// =====================================
+// 3. ПРОГРЕСС ХАДГАЛАХ
+// =====================================
+
+function saveProgress(){
+
+ localStorage.setItem("narsProgress",JSON.stringify({
+  currentLesson,
+  completed,
+  learnedWords
+ }));
+
+ updateHome();
+ renderLessons();
+}
+
+function lessonWords(index){
+ return words.slice(index*7,index*7+7);
+}
+
+function canOpenLesson(index){
+ return index===0||completed.includes(index-1);
+}
+
+
+// =====================================
+// 4. ХУУДАС СОЛИХ
+// =====================================
+
+function showPage(page){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.querySelectorAll(".navbtn").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ const target=document.getElementById(page);
+ if(target)target.classList.add("active");
+
+ const nav=document.querySelector(`[data-page="${page}"]`);
+ if(nav)nav.classList.add("active");
+
+ if(page==="learn")renderLearn();
+ if(page==="lessons")renderLessons();
+ if(page==="home")updateHome();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".navbtn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showPage(button.dataset.page);
+ });
+});
+
+
+// =====================================
+// 5. НҮҮР ХУУДАС
+// =====================================
+
+function updateHome(){
+
+ const done=completed.length;
+ const percent=Math.round(done/TOTAL_LESSONS*100);
+
+ document.getElementById("homeProgressText").textContent=
+  done+" / "+TOTAL_LESSONS+" хичээл дууссан";
+
+ document.getElementById("homeProgressBar").style.width=
+  percent+"%";
+
+ document.getElementById("homeWordCount").textContent=
+  learnedWords.length+" үг сурсан";
+
+ const reminder=document.getElementById("reminderText");
+
+ const last=localStorage.getItem("narsLastVisit");
+ const today=new Date().toDateString();
+
+ if(last&&last!==today){
+  reminder.textContent=
+   "👋 Тавтай морил! Өнөөдөр шинэ хичээлээ үргэлжлүүлээрэй.";
+ }else{
+  reminder.textContent=
+   "Маргааш дахин орж ирээд хичээлээ үргэлжлүүлээрэй!";
+ }
+
+ localStorage.setItem("narsLastVisit",today);
+}
+
+
+// =====================================
+// 6. ҮГ СУРАХ
+// =====================================
+
+function renderLearn(){
+
+ const list=lessonWords(currentLesson);
+
+ document.getElementById("lessonTitle").textContent=
+  (currentLesson+1)+"-р хичээл";
+
+ document.getElementById("lessonDescription").textContent=
+  "Энэ хичээлд "+list.length+" шинэ үг сурна.";
+
+ const wordList=document.getElementById("wordList");
+ wordList.innerHTML="";
+
+ list.forEach((word,index)=>{
+
+  const isLearned=learnedWords.includes(currentLesson*7+index);
+
+  const card=document.createElement("div");
+  card.className="word-card";
+
+  card.innerHTML=`
+   <div class="word-top">
+    <span class="english">${index+1}. ${word[0]}</span>
+    <span>${isLearned?"✅ Сурсан":"📘 Шинэ үг"}</span>
+   </div>
+
+   <div class="translation">${word[1]}</div>
+
+   <div class="example"><b>Жишээ:</b> ${word[2]}</div>
+   <div class="example">${word[3]}</div>
+
+   <div class="word-actions">
+    <button class="secondary small-btn" onclick="speakWord('${word[0]}')">
+     🔊 Сонсох
+    </button>
+
+    <button class="success small-btn" onclick="markLearned(${currentLesson*7+index})">
+     ✓ Сурлаа
+    </button>
+   </div>
+  `;
+
+  wordList.appendChild(card);
+ });
+
+ const count=list.filter((w,i)=>
+  learnedWords.includes(currentLesson*7+i)
+ ).length;
+
+ document.getElementById("wordProgress").style.width=
+  (count/list.length*100)+"%";
+
+ document.getElementById("wordProgressText").textContent=
+  count+" / "+list.length+" үг үзсэн";
+}
+
+function markLearned(index){
+
+ if(!learnedWords.includes(index)){
+  learnedWords.push(index);
+  saveProgress();
+ }
+
+ renderLearn();
+}
+
+function speakWord(word){
+
+ if(!("speechSynthesis" in window)){
+  alert("Таны браузер дуугаар унших боломжгүй байна.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(word);
+ utterance.lang="en-US";
+ utterance.rate=0.8;
+
+ speechSynthesis.speak(utterance);
+}
+
+
+// =====================================
+// 7. ХИЧЭЭЛИЙН ЖАГСААЛТ
+// =====================================
+
+function renderLessons(){
+
+ const grid=document.getElementById("lessonGrid");
+ grid.innerHTML="";
+
+ for(let i=0;i<TOTAL_LESSONS;i++){
+
+  const isDone=completed.includes(i);
+  const unlocked=canOpenLesson(i);
+  const isCurrent=i===currentLesson;
+
+  const button=document.createElement("button");
+
+  button.className="lesson-item"+
+   (isDone?" done":"")+
+   (!unlocked?" locked":"")+
+   (isCurrent?" current":"");
+
+  button.innerHTML=`
+   <strong>${isDone?"✅":unlocked?"📖":"🔒"} ${i+1}-р хичээл</strong>
+   <span>${lessonWords(i).length} шинэ үг</span>
+   <span>${isDone?"Дууссан":unlocked?"Нээлттэй":"Түгжээтэй"}</span>
+  `;
+
+  button.disabled=!unlocked;
+
+  button.onclick=()=>{
+   currentLesson=i;
+   saveProgress();
+   showPage("learn");
+  };
+
+  grid.appendChild(button);
+ }
+}
+
+
+// =====================================
+// 8. ТЕСТ БЭЛТГЭХ
+// =====================================
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
+}
+
+function makeQuestion(word,allWords){
+
+ const type=Math.floor(Math.random()*2);
+
+ let question="";
+ let correct="";
+
+ if(type===0){
+  question=`"${word[0]}" гэдэг үг ямар утгатай вэ?`;
+  correct=word[1];
+ }else{
+  question=`"${word[1]}" гэдгийг англиар юу гэх вэ?`;
+  correct=word[0];
+ }
+
+ let options=[correct];
+
+ const otherWords=shuffle(
+  allWords.filter(w=>w[0]!==word[0])
+ );
+
+ for(const other of otherWords){
+
+  const choice=type===1?other[0]:other[1];
+
+  if(!options.includes(choice)){
+   options.push(choice);
+  }
+
+  if(options.length===4)break;
+ }
+
+ return {
+  question,
+  correct,
+  options:shuffle(options)
+ };
+}
+
+function startQuiz(){
+
+ const currentWords=lessonWords(currentLesson);
+
+ if(currentWords.length===0){
+  alert("Бүх хичээл дууссан байна!");
+  return;
+ }
+
+ const selected=shuffle(currentWords).slice(0,5);
+
+ quizQuestions=selected.map(w=>
+  makeQuestion(w,currentWords)
+ );
+
+ questionIndex=0;
+ score=0;
+ selectedAnswer=null;
+
+ document.getElementById("quizResult").classList.add("hidden");
+ document.getElementById("questionArea").classList.remove("hidden");
+
+ showPage("quiz");
+
+ renderQuestion();
+}
+
+
+// =====================================
+// 9. АСУУЛТУУД
+// =====================================
+
+function renderQuestion(){
+
+ const q=quizQuestions[questionIndex];
+
+ selectedAnswer=null;
+
+ document.getElementById("quizCounter").textContent=
+  "Асуулт "+(questionIndex+1)+" / "+quizQuestions.length;
+
+ document.getElementById("quizProgress").style.width=
+  (questionIndex/quizQuestions.length*100)+"%";
+
+ const area=document.getElementById("questionArea");
+
+ area.innerHTML=`
+  <div class="question">
+
+   <h3>${q.question}</h3>
+
+   <div id="answerOptions"></div>
+
+   <p id="feedback"></p>
+
+   <button class="primary" id="checkAnswerButton" disabled>
+    Хариултаа шалгах
+   </button>
+
+  </div>
+ `;
+
+ const options=document.getElementById("answerOptions");
+
+ q.options.forEach(option=>{
+
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=option;
+
+  button.onclick=()=>{
+
+   if(selectedAnswer!==null)return;
+
+   selectedAnswer=option;
+
+   options.querySelectorAll("button").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
+   button.classList.add("selected");
+
+   document.getElementById("checkAnswerButton").disabled=false;
+  };
+
+  options.appendChild(button);
+ });
+
+ document.getElementById("checkAnswerButton").onclick=checkAnswer;
+}
+
+function checkAnswer(){
+
+ if(selectedAnswer===null)return;
+
+ const q=quizQuestions[questionIndex];
+
+ const correct=selectedAnswer===q.correct;
+
+ if(correct)score++;
+
+ const buttons=document.querySelectorAll("#answerOptions button");
+
+ buttons.forEach(button=>{
+
+  button.disabled=true;
+
+  if(button.textContent===q.correct){
+   button.classList.add("correct");
+  }else if(button.textContent===selectedAnswer){
+   button.classList.add("wrong");
+  }
+ });
+
+ document.getElementById("feedback").textContent=
+  correct?"🎉 Зөв байна! Маш сайн!":"❌ Зөв хариулт: "+q.correct;
+
+ const checkButton=document.getElementById("checkAnswerButton");
+
+ checkButton.textContent=
+  questionIndex===4?"Үр дүн харах":"Дараагийн асуулт →";
+
+ checkButton.onclick=nextQuestion;
+}
+
+function nextQuestion(){
+
+ questionIndex++;
+
+ if(questionIndex>=quizQuestions.length){
+  finishQuiz();
+ }else{
+  renderQuestion();
+ }
+}
+
+
+// =====================================
+// 10. ТЕСТИЙН ҮР ДҮН
+// =====================================
+
+function finishQuiz(){
+
+ document.getElementById("questionArea").classList.add("hidden");
+
+ const result=document.getElementById("quizResult");
+ result.classList.remove("hidden");
+
+ document.getElementById("quizProgress").style.width="100%";
+
+ const passed=score>=4;
+
+ if(passed){
+
+  document.getElementById("resultTitle").textContent=
+   "🎉 Баяр хүргэе!";
+
+  document.getElementById("resultMessage").textContent=
+   "Та "+score+"/5 зөв хариуллаа. Дараагийн хичээл нээгдлээ!";
+
+  if(!completed.includes(currentLesson)){
+   completed.push(currentLesson);
+  }
+
+  if(currentLesson<TOTAL_LESSONS-1){
+
+   currentLesson++;
+
+   saveProgress();
+
+   document.getElementById("resultButton").textContent=
+    "Дараагийн хичээл →";
+
+  }else{
+
+   saveProgress();
+
+   document.getElementById("resultButton").textContent=
+    "Дуусгах";
+  }
+
+ }else{
+
+  document.getElementById("resultTitle").textContent=
+   "Дахин оролдоорой! 💪";
+
+  document.getElementById("resultMessage").textContent=
+   "Та "+score+"/5 зөв хариуллаа. Дараагийн хичээл нээхийн тулд 4 зөв хариулт хэрэгтэй. Санаа зоволтгүй, дахин сураад үзээрэй!";
+
+  document.getElementById("resultButton").textContent=
+   "Энэ 7 үгээ дахин сурах";
+ }
+}
+
+function handleQuizResult(){
+
+ const passed=score>=4;
+
+ if(passed){
+
+  if(currentLesson>=TOTAL_LESSONS){
+   showPage("home");
+  }else{
+   showPage("learn");
+  }
+
+ }else{
+
+  showPage("learn");
+ }
+}
+
+
+// =====================================
+// 11. ВЕБСАЙТ ЭХЛҮҮЛЭХ
+// =====================================
+
+updateHome();
+renderLessons();
+renderLearn();
+
+</script>
+
+</body>
+</html>
